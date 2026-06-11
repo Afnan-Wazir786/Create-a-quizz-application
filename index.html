@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+
+
+
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevQuiz Master | Test Your Frontend Skills</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="app-container">
+        <section id="landing-page" class="quiz-card-panel active">
+            <header class="navbar">
+                <div class="logo"><i class="fa-solid fa-code text-gradient"></i> DevQuiz</div>
+                <button id="theme-toggle" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+            </header>
+            
+            <div class="hero-content">
+                <h1 class="main-title animate-pop">Master Your <span class="text-gradient">Frontend</span> Skills</h1>
+                <p class="subtitle">Challenge yourself with our interactive HTML, CSS, and JavaScript quizzes. Track your progress, earn grades, and beat the leaderboard!</p>
+                <button id="explore-btn" class="btn btn-primary pulse">Select Category <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </section>
+
+        <section id="category-page" class="quiz-card-panel hidden">
+            <button class="back-btn"><i class="fa-solid fa-chevron-left"></i> Back</button>
+            <h2 class="section-title">Choose Your <span class="text-gradient">Battleground</span></h2>
+            
+            <div class="categories-grid">
+                <div class="category-card" data-category="html">
+                    <div class="card-icon html-icon"><i class="fa-brands fa-html5"></i></div>
+                    <h3>HTML5 Mastery</h3>
+                    <p>Structure, semantic tags, forms, and SEO basics.</p>
+                    <div class="card-meta"><span><i class="fa-solid fa-list"></i> 10 Qs</span><span><i class="fa-solid fa-clock"></i> 15s/Q</span></div>
+                </div>
+                <div class="category-card" data-category="css">
+                    <div class="card-icon css-icon"><i class="fa-brands fa-css3-alt"></i></div>
+                    <h3>CSS3 Architecture</h3>
+                    <p>Flexbox, Grid, Animations, and Responsive Layouts.</p>
+                    <div class="card-meta"><span><i class="fa-solid fa-list"></i> 10 Qs</span><span><i class="fa-solid fa-clock"></i> 15s/Q</span></div>
+                </div>
+                <div class="category-card" data-category="js">
+                    <div class="card-icon js-icon"><i class="fa-brands fa-js"></i></div>
+                    <h3>JavaScript ES6+</h3>
+                    <p>DOM, Closures, Async, Promises, and Logic Building.</p>
+                    <div class="card-meta"><span><i class="fa-solid fa-list"></i> 10 Qs</span><span><i class="fa-solid fa-clock"></i> 15s/Q</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz-page" class="quiz-card-panel hidden">
+            <div class="quiz-header">
+                <div class="topic-indicator"><i class="fa-solid fa-book-open"></i> <span id="current-topic">HTML</span></div>
+                <div class="timer-box">
+                    <i class="fa-solid fa-hourglass-half fa-spin-hover"></i> <span id="timer">15</span>s
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progress"></div>
+            </div>
+
+            <div class="question-box">
+                <span class="question-number">Question <span id="q-current">1</span>/<span id="q-total">10</span></span>
+                <h3 id="question-text">Loading question...</h3>
+            </div>
+
+            <div class="options-container" id="options-parent">
+                </div>
+
+            <div class="quiz-footer">
+                <button id="next-btn" class="btn btn-next hidden">Next <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </section>
+
+        <section id="result-page" class="quiz-card-panel hidden">
+            <h2 class="section-title text-center">Quiz <span class="text-gradient">Completed!</span></h2>
+            
+            <div class="result-badge-container">
+                <div class="grade-badge" id="res-grade">A+</div>
+                <p id="res-feedback">Excellent job! You are a frontend pro.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-val" id="res-total-q">10</span>
+                    <span class="stat-lbl">Total Qs</span>
+                </div>
+                <div class="stat-card text-success">
+                    <span class="stat-val" id="res-correct">9</span>
+                    <span class="stat-lbl">Correct</span>
+                </div>
+                <div class="stat-card text-danger">
+                    <span class="stat-val" id="res-wrong">1</span>
+                    <span class="stat-lbl">Wrong</span>
+                </div>
+                <div class="stat-card text-gradient-box">
+                    <span class="stat-val" id="res-percent">90%</span>
+                    <span class="stat-lbl">Percentage</span>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button id="retry-btn" class="btn btn-secondary"><i class="fa-solid fa-rotate-right"></i> Try Again</button>
+                <button id="home-btn" class="btn btn-primary"><i class="fa-solid fa-house"></i> Home</button>
+            </div>
+        </section>
+    </div>
+
+   
+</body>
+</html>
+
+
+
+
+
+    <script src="main.js"></script>
+</body>
+</html>
